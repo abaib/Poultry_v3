@@ -1,0 +1,503 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { ChevronDown, TrendingUp, DollarSign, Calendar, CheckCircle2, Award, Zap, Shield } from 'lucide-react';
+import { ContactForm } from '@/components/ContactForm';
+import { LanguageToggle } from '@/components/LanguageToggle';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+
+const investmentData = [
+  { year: 'Year 1', revenue: 23.25, profit: 7.15 },
+  { year: 'Year 2', revenue: 26.5, profit: 9.2 },
+  { year: 'Year 3', revenue: 29.75, profit: 11.5 },
+  { year: 'Year 4', revenue: 33.0, profit: 13.8 },
+  { year: 'Year 5', revenue: 36.25, profit: 16.2 },
+];
+
+const equityData = [
+  { name: 'Investor', value: 55, fill: '#d4a574' },
+  { name: 'Company', value: 45, fill: '#1a1a1a' },
+];
+
+const timelineData = [
+  { phase: 'Phase 1', title: 'Infrastructure Setup', duration: '6 months', capacity: '0%' },
+  { phase: 'Phase 2', title: 'Equipment Installation', duration: '3 months', capacity: '25%' },
+  { phase: 'Phase 3', title: 'Soft Launch', duration: '3 months', capacity: '50%' },
+  { phase: 'Phase 4', title: 'Full Operation', duration: 'Ongoing', capacity: '100%' },
+];
+
+export default function Home() {
+  const { t, language } = useLanguage();
+  const [showContactForm, setShowContactForm] = useState(false);
+  const isRTL = language === 'ar';
+
+  return (
+    <div className={`min-h-screen bg-background text-foreground ${isRTL ? 'rtl' : 'ltr'}`}>
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-card/95 backdrop-blur border-b border-border">
+        <div className={`container flex items-center justify-between h-16 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          <div className="text-2xl font-bold text-accent">{t.nav.brand}</div>
+          <div className={`hidden md:flex gap-8 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <a href="#hero" className="hover:text-accent transition">{t.nav.home}</a>
+            <a href="#overview" className="hover:text-accent transition">{t.nav.project}</a>
+            <a href="#financial" className="hover:text-accent transition">{t.nav.financial}</a>
+            <a href="#investment" className="hover:text-accent transition">{t.nav.investment}</a>
+            <a href="#contact" className="hover:text-accent transition">{t.nav.contact}</a>
+          </div>
+          <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <LanguageToggle />
+            <Button onClick={() => setShowContactForm(true)} className="bg-accent hover:bg-accent/90 text-accent-foreground">
+              {t.nav.getStarted}
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="hero" className="relative py-20 md:py-32 bg-gradient-to-br from-background via-background to-accent/5">
+        <div className="container">
+          <div className={`grid md:grid-cols-2 gap-12 items-center ${isRTL ? 'md:grid-cols-2' : ''}`}>
+            <div className={isRTL ? 'md:order-2' : ''}>
+              <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                {t.hero.title}
+              </h1>
+              <p className="text-xl text-muted-foreground mb-8">
+                {t.hero.subtitle}
+              </p>
+              <div className="grid grid-cols-3 gap-4 mb-8">
+                <div className="bg-card rounded-lg p-4 border border-border">
+                  <div className="text-3xl font-bold text-accent">30%</div>
+                  <div className="text-sm text-muted-foreground">{t.hero.roi}</div>
+                </div>
+                <div className="bg-card rounded-lg p-4 border border-border">
+                  <div className="text-3xl font-bold text-accent">3 yrs</div>
+                  <div className="text-sm text-muted-foreground">{t.hero.payback}</div>
+                </div>
+                <div className="bg-card rounded-lg p-4 border border-border">
+                  <div className="text-3xl font-bold text-accent">$7.15M</div>
+                  <div className="text-sm text-muted-foreground">{t.hero.profit}</div>
+                </div>
+              </div>
+              <div className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <Button onClick={() => setShowContactForm(true)} className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 text-lg">
+                  {t.hero.investNow}
+                </Button>
+                <Button variant="outline" className="border-2 border-accent text-accent px-8 py-3 text-lg">
+                  {t.hero.learnMore}
+                </Button>
+              </div>
+            </div>
+            <div className={`relative h-96 md:h-full ${isRTL ? 'md:order-1' : ''}`}>
+              <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl"></div>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center">
+                  <TrendingUp className="w-24 h-24 text-accent mx-auto mb-4" />
+                  <p className="text-2xl font-bold">{t.hero.growthStrategy}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Project Overview */}
+      <section id="overview" className="py-20 bg-card border-t border-border">
+        <div className="container">
+          <h2 className="section-title">{t.overview.title}</h2>
+          <p className="section-subtitle">
+            {t.overview.subtitle}
+          </p>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { icon: '🐔', title: t.overview.broilersTitle, desc: t.overview.broilersDesc, metric: t.overview.broilersMetric },
+              { icon: '🥚', title: t.overview.layersTitle, desc: t.overview.layersDesc, metric: t.overview.layersMetric },
+              { icon: '👑', title: t.overview.breedersTitle, desc: t.overview.breedersDesc, metric: t.overview.breedersMetric },
+              { icon: '🌾', title: t.overview.feedFactoryTitle, desc: t.overview.feedFactoryDesc, metric: t.overview.feedFactoryMetric },
+            ].map((item, i) => (
+              <Card key={i} className="p-6 hover:shadow-lg transition border border-border">
+                <div className="text-4xl mb-4">{item.icon}</div>
+                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                <p className="text-accent font-semibold mb-2">{item.desc}</p>
+                <p className="text-sm text-muted-foreground">{item.metric}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Financial Highlights */}
+      <section id="financial" className="py-20 bg-background">
+        <div className="container">
+          <h2 className="section-title">{t.financial.title}</h2>
+          <p className="section-subtitle">{t.financial.subtitle}</p>
+          
+          <div className="grid md:grid-cols-4 gap-6 mb-12">
+            <Card className="p-6 border border-border">
+              <DollarSign className="w-8 h-8 text-accent mb-4" />
+              <div className="text-sm text-muted-foreground mb-1">{t.financial.totalInvestment}</div>
+              <div className="text-3xl font-bold">$20.39M</div>
+            </Card>
+            <Card className="p-6 border border-border">
+              <TrendingUp className="w-8 h-8 text-accent mb-4" />
+              <div className="text-sm text-muted-foreground mb-1">{t.financial.annualRevenue}</div>
+              <div className="text-3xl font-bold">$23.25M</div>
+            </Card>
+            <Card className="p-6 border border-border">
+              <Award className="w-8 h-8 text-accent mb-4" />
+              <div className="text-sm text-muted-foreground mb-1">{t.financial.annualProfit}</div>
+              <div className="text-3xl font-bold">$7.15M</div>
+            </Card>
+            <Card className="p-6 border border-border">
+              <Zap className="w-8 h-8 text-accent mb-4" />
+              <div className="text-sm text-muted-foreground mb-1">{t.financial.profitMargin}</div>
+              <div className="text-3xl font-bold">38%</div>
+            </Card>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="p-8 border border-border">
+              <h3 className="text-2xl font-bold mb-6">{t.financial.projectionTitle}</h3>
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={investmentData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
+                  <XAxis dataKey="year" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Line type="monotone" dataKey="revenue" stroke="var(--color-accent)" strokeWidth={2} name="Revenue ($M)" />
+                  <Line type="monotone" dataKey="profit" stroke="var(--color-primary)" strokeWidth={2} name="Profit ($M)" />
+                </LineChart>
+              </ResponsiveContainer>
+            </Card>
+
+            <Card className="p-8 border border-border">
+              <h3 className="text-2xl font-bold mb-6">{t.financial.metricsTitle}</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center pb-4 border-b border-border">
+                  <span className="text-muted-foreground">{t.financial.roi}</span>
+                  <span className="text-2xl font-bold text-accent">30%</span>
+                </div>
+                <div className="flex justify-between items-center pb-4 border-b border-border">
+                  <span className="text-muted-foreground">{t.financial.ros}</span>
+                  <span className="text-2xl font-bold text-accent">38%</span>
+                </div>
+                <div className="flex justify-between items-center pb-4 border-b border-border">
+                  <span className="text-muted-foreground">{t.financial.irr}</span>
+                  <span className="text-2xl font-bold text-accent">30%</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-muted-foreground">{t.financial.breakeven}</span>
+                  <span className="text-2xl font-bold text-accent">45%</span>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Investment Structure */}
+      <section id="investment" className="py-20 bg-card border-t border-b border-border">
+        <div className="container">
+          <h2 className="section-title">{t.investment.title}</h2>
+          <p className="section-subtitle">{t.investment.subtitle}</p>
+          
+          <div className={`grid md:grid-cols-2 gap-12 items-center ${isRTL ? 'md:grid-cols-2' : ''}`}>
+            <div className={isRTL ? 'md:order-2' : ''}>
+              <div className="space-y-6">
+                <div className="bg-background rounded-lg p-6 border border-border">
+                  <div className={`flex items-start gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                    <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                      <span className="text-2xl font-bold text-accent">55%</span>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold mb-2">{t.investment.investorEquity}</h3>
+                      <p className="text-muted-foreground">{t.investment.investorDesc}</p>
+                      <p className="text-sm text-accent font-semibold mt-2">{t.investment.capitalRequired}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-background rounded-lg p-6 border border-border">
+                  <div className={`flex items-start gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                      <span className="text-2xl font-bold text-secondary">45%</span>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold mb-2">{t.investment.companyStake}</h3>
+                      <p className="text-muted-foreground">{t.investment.companyDesc}</p>
+                      <p className="text-sm text-secondary font-semibold mt-2">{t.investment.loanApplication}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-accent/10 rounded-lg p-6 border-2 border-accent">
+                  <h4 className={`font-bold mb-3 flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                    <CheckCircle2 className="w-5 h-5 text-accent" />
+                    {t.investment.whyWorks}
+                  </h4>
+                  <ul className={`space-y-2 text-sm ${isRTL ? 'text-right' : ''}`}>
+                    <li className={`flex gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <span className="text-accent flex-shrink-0">✓</span>
+                      <span>{t.investment.benefit1}</span>
+                    </li>
+                    <li className={`flex gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <span className="text-accent flex-shrink-0">✓</span>
+                      <span>{t.investment.benefit2}</span>
+                    </li>
+                    <li className={`flex gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <span className="text-accent flex-shrink-0">✓</span>
+                      <span>{t.investment.benefit3}</span>
+                    </li>
+                    <li className={`flex gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <span className="text-accent flex-shrink-0">✓</span>
+                      <span>{t.investment.benefit4}</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className={`flex flex-col items-center ${isRTL ? 'md:order-1' : ''}`}>
+              <ResponsiveContainer width="100%" height={400}>
+                <PieChart>
+                  <Pie
+                    data={equityData}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    label={({ name, value }) => `${name}: ${value}%`}
+                    outerRadius={120}
+                    fill="#8884d8"
+                    dataKey="value"
+                  >
+                    {equityData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.fill} />
+                    ))}
+                  </Pie>
+                  <Tooltip formatter={(value) => `${value}%`} />
+                </PieChart>
+              </ResponsiveContainer>
+              <div className="mt-8 text-center">
+                <p className="text-muted-foreground mb-4">{t.investment.equityDistribution}</p>
+                <Button onClick={() => setShowContactForm(true)} className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                  {t.investment.scheduleDiscussion}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Market Analysis */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <h2 className="section-title">{t.market.title}</h2>
+          <p className="section-subtitle">{t.market.subtitle}</p>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="p-8 border border-border">
+              <h3 className="text-2xl font-bold mb-6">{t.market.demandGrowth}</h3>
+              <ul className="space-y-4">
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <TrendingUp className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.populationGrowth}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.populationDesc}</p>
+                  </div>
+                </li>
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <Zap className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.economicDev}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.economicDesc}</p>
+                  </div>
+                </li>
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <Award className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.qualityPref}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.qualityPrefDesc}</p>
+                  </div>
+                </li>
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <Shield className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.foodSecurity}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.foodSecurityDesc}</p>
+                  </div>
+                </li>
+              </ul>
+            </Card>
+
+            <Card className="p-8 border border-border">
+              <h3 className="text-2xl font-bold mb-6">{t.market.advantages}</h3>
+              <ul className="space-y-4">
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle2 className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.integrated}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.integratedDesc}</p>
+                  </div>
+                </li>
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle2 className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.technology}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.technologyDesc}</p>
+                  </div>
+                </li>
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle2 className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.qualityStandards}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.qualityStandardsDesc}</p>
+                  </div>
+                </li>
+                <li className={`flex gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <CheckCircle2 className="w-6 h-6 text-accent flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold">{t.market.expansion}</p>
+                    <p className="text-sm text-muted-foreground">{t.market.expansionDesc}</p>
+                  </div>
+                </li>
+              </ul>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Project Timeline */}
+      <section className="py-20 bg-card border-t border-b border-border">
+        <div className="container">
+          <h2 className="section-title">{t.timeline.title}</h2>
+          <p className="section-subtitle">{t.timeline.subtitle}</p>
+          
+          <div className="space-y-6">
+            {[
+              { phase: 'Phase 1', title: t.timeline.phase1, duration: t.timeline.phase1Duration, capacity: '0%' },
+              { phase: 'Phase 2', title: t.timeline.phase2, duration: t.timeline.phase2Duration, capacity: '25%' },
+              { phase: 'Phase 3', title: t.timeline.phase3, duration: t.timeline.phase3Duration, capacity: '50%' },
+              { phase: 'Phase 4', title: t.timeline.phase4, duration: t.timeline.phase4Duration, capacity: '100%' },
+            ].map((item, i) => (
+              <div key={i} className={`flex gap-6 items-start ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                    {i + 1}
+                  </div>
+                </div>
+                <div className="flex-grow">
+                  <div className="bg-background rounded-lg p-6 border border-border">
+                    <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                    <p className="text-muted-foreground mb-4">{item.phase}</p>
+                    <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
+                      <span className="text-sm font-semibold text-accent">{t.timeline.duration} {item.duration}</span>
+                      <div className="flex items-center gap-2">
+                        <div className="w-32 h-2 bg-border rounded-full overflow-hidden">
+                          <div 
+                            className="h-full bg-accent transition-all" 
+                            style={{ width: item.capacity }}
+                          ></div>
+                        </div>
+                        <span className="text-sm font-semibold">{item.capacity}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Indicators */}
+      <section className="py-20 bg-background">
+        <div className="container">
+          <h2 className="section-title">{t.trust.title}</h2>
+          <p className="section-subtitle">{t.trust.subtitle}</p>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { icon: '🏆', title: t.trust.qualityCerts, desc: t.trust.qualityCertsDesc },
+              { icon: '🔬', title: t.trust.modernTech, desc: t.trust.modernTechDesc },
+              { icon: '📊', title: t.trust.management, desc: t.trust.managementDesc },
+              { icon: '🛡️', title: t.trust.riskMitigation, desc: t.trust.riskMitigationDesc },
+              { icon: '📈', title: t.trust.growthStrategy, desc: t.trust.growthStrategyDesc },
+              { icon: '💼', title: t.trust.transparency, desc: t.trust.transparencyDesc },
+            ].map((item, i) => (
+              <Card key={i} className="p-6 border border-border hover:shadow-lg transition">
+                <div className="text-4xl mb-4">{item.icon}</div>
+                <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 bg-card border-t border-border">
+        <div className="container">
+          <h2 className="section-title">{t.contact.title}</h2>
+          <p className="section-subtitle">{t.contact.subtitle}</p>
+          
+          {!showContactForm ? (
+            <div className="max-w-2xl mx-auto">
+              <Card className="p-12 border border-border text-center">
+                <p className="text-lg text-muted-foreground mb-8">
+                  {t.contact.description}
+                </p>
+                <Button onClick={() => setShowContactForm(true)} className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 text-lg">
+                  {t.contact.startInquiry} <ChevronDown className="w-5 h-5 ml-2" />
+                </Button>
+              </Card>
+            </div>
+          ) : (
+            <div className="max-w-2xl mx-auto">
+              <ContactForm onSuccess={() => setShowContactForm(false)} />
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-secondary text-secondary-foreground py-12 border-t border-border">
+        <div className="container">
+          <div className={`grid md:grid-cols-4 gap-8 mb-8 ${isRTL ? 'text-right' : ''}`}>
+            <div>
+              <h3 className="font-bold text-lg mb-4">{t.footer.brand}</h3>
+              <p className="text-sm opacity-75">{t.footer.description}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">{t.footer.project}</h4>
+              <ul className="space-y-2 text-sm opacity-75">
+                <li><a href="#overview" className="hover:opacity-100">{t.footer.overview}</a></li>
+                <li><a href="#financial" className="hover:opacity-100">{t.nav.financial}</a></li>
+                <li><a href="#investment" className="hover:opacity-100">{t.nav.investment}</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">{t.footer.company}</h4>
+              <ul className="space-y-2 text-sm opacity-75">
+                <li><a href="#" className="hover:opacity-100">{t.footer.aboutUs}</a></li>
+                <li><a href="#" className="hover:opacity-100">{t.footer.team}</a></li>
+                <li><a href="#" className="hover:opacity-100">{t.nav.contact}</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">{t.footer.legal}</h4>
+              <ul className="space-y-2 text-sm opacity-75">
+                <li><a href="#" className="hover:opacity-100">{t.footer.privacy}</a></li>
+                <li><a href="#" className="hover:opacity-100">{t.footer.terms}</a></li>
+                <li><a href="#" className="hover:opacity-100">{t.footer.disclaimer}</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className={`border-t border-secondary-foreground/20 pt-8 text-center text-sm opacity-75`}>
+            <p>{t.footer.copyright}</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
